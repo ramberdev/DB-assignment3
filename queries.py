@@ -1,7 +1,18 @@
 from sqlalchemy import create_engine, text
+import os
+from dotenv import load_dotenv
+
+# Load environment variables
+load_dotenv()
 
 # Connecting the DB
-engine = create_engine("postgresql+psycopg2://postgres:1@localhost:5432/caregiver_platform")
+DATABASE_URL = os.getenv('DATABASE_URL', "postgresql+psycopg2://postgres:1@localhost:5432/caregiver_platform")
+
+# Ensure the connection string uses psycopg2 dialect
+if DATABASE_URL.startswith('postgresql://'):
+    DATABASE_URL = DATABASE_URL.replace('postgresql://', 'postgresql+psycopg2://', 1)
+
+engine = create_engine(DATABASE_URL)
 
 # Helper function for SQL queries without output
 def exec_sql(sql: str):
@@ -277,17 +288,14 @@ def update_queries():
         WHERE given_name = 'Arman' AND surname = 'Armanov';
     """)
 
-    # 3.2 Add $0.3 commission fee to the Caregivers’ hourly rate if it's less than $10, or 10% if it's not
+    # 3.2 Add $0.3 commission fee to the Caregivers' hourly rate if it's less than $10, or 10% if it's not
+    # Fixed: Using CASE statement to avoid sequential update issues
     exec_sql("""
         UPDATE caregiver
-        SET hourly_rate = hourly_rate + 0.3
-        WHERE hourly_rate < 10;
-    """)
-
-    exec_sql("""
-        UPDATE caregiver
-        SET hourly_rate = hourly_rate * 1.10
-        WHERE hourly_rate >= 10;
+        SET hourly_rate = CASE 
+            WHEN hourly_rate < 10 THEN hourly_rate + 0.3
+            ELSE hourly_rate * 1.10
+        END;
     """)
 
 
@@ -332,11 +340,13 @@ def simple_queries():
     """)
 
     # 5.3 List the work hours of all babysitter positions
+    # Fixed: Query based on caregiver's type, not job type
     query_sql("""
-        SELECT a.work_hours
+        SELECT a.work_hours, u.given_name AS caregiver_name, a.appointment_id
         FROM appointment a
-        JOIN job j ON a.member_user_id = j.member_user_id
-        WHERE j.required_caregiving_type = 'babysitter';
+        JOIN caregiver c ON a.caregiver_user_id = c.caregiver_user_id
+        JOIN "user" u ON c.caregiver_user_id = u.user_id
+        WHERE c.caregiving_type = 'babysitter';
     """)
 
     # 5.4 List the members who are looking for Elderly Care in Astana and have “No pets.” rule.

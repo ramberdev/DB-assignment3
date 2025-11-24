@@ -1,4 +1,4 @@
-from flask import Flask, redirect, url_for
+from flask import Flask, render_template
 from routes.users import init_user_routes
 from routes.caregivers import init_caregiver_routes
 from routes.members import init_member_routes
@@ -11,8 +11,9 @@ app = Flask(__name__)
 
 
 @app.route("/")
-def home_redirect():
-    return redirect(url_for("list_users"))
+def home():
+    """Home page with links to all entities"""
+    return render_template("index.html")
 
 init_user_routes(app)
 init_caregiver_routes(app)

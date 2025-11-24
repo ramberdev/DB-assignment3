@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="max-width: 1200px; margin: 0 auto; padding: 20px;">
+    <h2>Welcome to the Caregiver Platform</h2>
+    <p>Manage caregivers, members, jobs, and appointments all in one place.</p>
+    
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 30px;">
+        
+        <!-- Users Card -->
+        <div style="border: 2px solid #4CAF50; border-radius: 8px; padding: 20px; background-color: #f9f9f9;">
+            <h3 style="color: #4CAF50; margin-top: 0;">👥 Users</h3>
+            <p>Manage all platform users</p>
+            <a href="{{ url_for('list_users') }}" style="display: inline-block; background-color: #4CAF50; color: white; padding: 10px 20px; text-decoration: none; border-radius: 4px; margin-top: 10px;">View Users</a>
+        </div>
+        
+        <!-- Caregivers Card -->
+        <div style="border: 2px solid #2196F3; border-radius: 8px; padding: 20px; background-color: #f9f9f9;">
+            <h3 style="color: #2196F3; margin-top: 0;">🩺 Caregivers</h3>
+            <p>Browse and manage caregivers</p>
+            <a href="{{ url_for('list_caregivers') }}" style="display: inline-block; background-color: #2196F3; color: white; padding: 10px 20px; text-decoration: none; border-radius: 4px; margin-top: 10px;">View Caregivers</a>
+        </div>
+        
+        <!-- Members Card -->
+        <div style="border: 2px solid #FF9800; border-radius: 8px; padding: 20px; background-color: #f9f9f9;">
+            <h3 style="color: #FF9800; margin-top: 0;">🏠 Members</h3>
+            <p>Manage platform members</p>
+            <a href="{{ url_for('list_members') }}" style="display: inline-block; background-color: #FF9800; color: white; padding: 10px 20px; text-decoration: none; border-radius: 4px; margin-top: 10px;">View Members</a>
+        </div>
+        
+        <!-- Addresses Card -->
+        <div style="border: 2px solid #9C27B0; border-radius: 8px; padding: 20px; background-color: #f9f9f9;">
+            <h3 style="color: #9C27B0; margin-top: 0;">📍 Addresses</h3>
+            <p>View member addresses</p>
+            <a href="{{ url_for('list_addresses') }}" style="display: inline-block; background-color: #9C27B0; color: white; padding: 10px 20px; text-decoration: none; border-radius: 4px; margin-top: 10px;">View Addresses</a>
+        </div>
+        
+        <!-- Jobs Card -->
+        <div style="border: 2px solid #F44336; border-radius: 8px; padding: 20px; background-color: #f9f9f9;">
+            <h3 style="color: #F44336; margin-top: 0;">💼 Jobs</h3>
+            <p>Browse and post jobs</p>
+            <a href="{{ url_for('list_jobs') }}" style="display: inline-block; background-color: #F44336; color: white; padding: 10px 20px; text-decoration: none; border-radius: 4px; margin-top: 10px;">View Jobs</a>
+        </div>
+        
+        <!-- Job Applications Card -->
+        <div style="border: 2px solid #00BCD4; border-radius: 8px; padding: 20px; background-color: #f9f9f9;">
+            <h3 style="color: #00BCD4; margin-top: 0;">📝 Job Applications</h3>
+            <p>View job applications</p>
+            <a href="{{ url_for('list_job_applications') }}" style="display: inline-block; background-color: #00BCD4; color: white; padding: 10px 20px; text-decoration: none; border-radius: 4px; margin-top: 10px;">View Applications</a>
+        </div>
+        
+        <!-- Appointments Card -->
+        <div style="border: 2px solid #8BC34A; border-radius: 8px; padding: 20px; background-color: #f9f9f9;">
+            <h3 style="color: #8BC34A; margin-top: 0;">📅 Appointments</h3>
+            <p>Manage appointments</p>
+            <a href="{{ url_for('list_appointments') }}" style="display: inline-block; background-color: #8BC34A; color: white; padding: 10px 20px; text-decoration: none; border-radius: 4px; margin-top: 10px;">View Appointments</a>
+        </div>
+        
+    </div>
+    
+    <div style="margin-top: 40px; padding: 20px; background-color: #e3f2fd; border-radius: 8px;">
+        <h3>Quick Stats</h3>
+        <p>Use the navigation above or click on any card to manage different entities in the platform.</p>
+        <ul>
+            <li><strong>Users:</strong> All registered users on the platform</li>
+            <li><strong>Caregivers:</strong> Users who provide caregiving services</li>
+            <li><strong>Members:</strong> Users seeking caregiving services</li>
+            <li><strong>Jobs:</strong> Job postings by members</li>
+            <li><strong>Applications:</strong> Caregiver applications to jobs</li>
+            <li><strong>Appointments:</strong> Scheduled appointments between caregivers and members</li>
+        </ul>
+    </div>
+</div>
+{% endblock %}
+
