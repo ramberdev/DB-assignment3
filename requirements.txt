@@ -2,4 +2,5 @@ sqlalchemy
 psycopg2-binary
 flask
 python-dotenv
+gunicorn
 

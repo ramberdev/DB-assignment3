@@ -24,4 +24,8 @@ init_job_application_routes(app)
 init_appointment_routes(app)
 
 if __name__ == "__main__":
+    # For local development
     app.run(debug=True)
+    
+# For production (Render will use this)
+# gunicorn will import this app object directly
