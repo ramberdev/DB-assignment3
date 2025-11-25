@@ -30,7 +30,11 @@
 
     <p>
         <label>Gender:<br>
-            <input type="text" name="gender" required value="{{ caregiver.gender if caregiver else '' }}">
+            <select name="gender" required>
+                <option value="">-- Select Gender --</option>
+                <option value="male" {% if caregiver and caregiver.gender == 'male' %}selected{% endif %}>Male</option>
+                <option value="female" {% if caregiver and caregiver.gender == 'female' %}selected{% endif %}>Female</option>
+            </select>
         </label>
     </p>
 

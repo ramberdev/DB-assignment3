@@ -12,8 +12,9 @@ app = Flask(__name__)
 
 @app.route("/")
 def home():
-    """Home page with links to all entities"""
-    return render_template("index.html")
+    """Redirect to caregivers list"""
+    from flask import redirect, url_for
+    return redirect(url_for("list_caregivers"))
 
 init_user_routes(app)
 init_caregiver_routes(app)
